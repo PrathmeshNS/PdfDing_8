@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block layout %}
+<div class="flex flex-col lg:flex-row min-h-[calc(100vh-3rem)]">
+    <!-- Left Side: Product Illustration & Features -->
+    <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary to-secondary text-white flex-col justify-center px-12 xl:px-24">
+        <div class="max-w-lg">
+            <div class="flex items-center space-x-3 mb-10">
+                <img class="h-10 w-10 bg-white rounded-lg p-1" src="{% static 'images/logo.svg' %}" alt="Logo"/>
+                <span class="font-bold text-3xl">DocVault</span>
+            </div>
+            <h1 class="text-4xl font-bold mb-6">Smart Document Management Platform</h1>
+            <p class="text-indigo-100 text-lg mb-8">Manage, organize, and securely share your PDFs all in one place.</p>
+            
+            <ul class="space-y-4">
+                <li class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span class="text-lg">Store PDFs Securely</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span class="text-lg">Create Collections</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span class="text-lg">Annotate Documents</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span class="text-lg">Share With Teams</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Right Side: Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8">
+        <div class="max-w-md w-full bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl p-8">
+            <div class="[&>div>a]:pr-3 [&>*>a]:underline [&>*>*>*>a]:hover:underline [&>*>a]:hover:text-primary dark:text-slate-200">
+            {% block inner_layout %}
+              {% block content %}
+              {% endblock %}
+            {% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
